@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_setting.site_title }} - {{ site_setting.tagline }}</title>
+  <meta name="description" content="{{ site_setting.meta_description }}">
+  
+  <!-- Favicon Emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site_setting.logo_icon }}</text></svg>">
+
+  <!-- Core Neo-Brutalist CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- DYNAMIC COLOR PALETTE & SETTINGS INJECTED FROM DJANGO ADMIN -->
+  <style>
+    :root {
+      --primary: {{ site_setting.color_primary|default:"#FFE500" }};
+      --secondary: {{ site_setting.color_secondary|default:"#00F0FF" }};
+      --accent: {{ site_setting.color_accent|default:"#FF6B8B" }};
+      --purple: {{ site_setting.color_purple|default:"#A388EE" }};
+      --green: {{ site_setting.color_green|default:"#54E38E" }};
+      --bg: {{ site_setting.color_bg|default:"#FFFDF8" }};
+      --card: {{ site_setting.color_card|default:"#FFFFFF" }};
+      --text: {{ site_setting.color_text|default:"#121212" }};
+      --border: {{ site_setting.color_border|default:"#121212" }};
+      --border-width: {{ site_setting.border_width|default:"3.5px" }};
+      --shadow-offset: {{ site_setting.shadow_offset|default:"5px" }};
+      --shadow-md: var(--shadow-offset) var(--shadow-offset) 0px var(--border);
+      --shadow-lg: calc(var(--shadow-offset) * 1.6) calc(var(--shadow-offset) * 1.6) 0px var(--border);
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-canvas-pattern">
+
+  <!-- 1. MARQUEE ANNOUNCEMENT TICKER (TOP BANNER) -->
+  {% if site_setting.show_announcement_bar %}
+  <aside class="marquee-bar" aria-label="Pengumuman Promo">
+    <div class="marquee-content">
+      <div class="marquee-item">
+        <span class="neo-badge" style="background:#fff;">{{ site_setting.announcement_badge }}</span>
+        <span>{{ site_setting.announcement_text }}</span>
+        <span>⚡</span>
+      </div>
+      <div class="marquee-item">
+        <span class="neo-badge" style="background:#fff;">{{ site_setting.announcement_badge }}</span>
+        <span>{{ site_setting.announcement_text }}</span>
+        <span>⚡</span>
+      </div>
+      <div class="marquee-item">
+        <span class="neo-badge" style="background:#fff;">{{ site_setting.announcement_badge }}</span>
+        <span>{{ site_setting.announcement_text }}</span>
+        <span>⚡</span>
+      </div>
+      <div class="marquee-item">
+        <span class="neo-badge" style="background:#fff;">{{ site_setting.announcement_badge }}</span>
+        <span>{{ site_setting.announcement_text }}</span>
+        <span>⚡</span>
+      </div>
+    </div>
+  </aside>
+  {% endif %}
+
+  <!-- 2. NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" title="{{ site_setting.site_title }}">
+        {% if site_setting.logo_image %}
+          <img src="{{ site_setting.logo_image.url }}" alt="{{ site_setting.site_title }}" class="nav-brand-logo-img">
+        {% else %}
+          <span>{{ site_setting.logo_icon }}</span>
+        {% endif %}
+        <span>{{ site_setting.site_title }}</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+          <li><a href="#tester" class="nav-link">Bonus Tester 🧪</a></li>
+          <li><a href="#paket" class="nav-link">Paket Hosting 🚀</a></li>
+          <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="{{ wa_consult_url }}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-sm neo-btn-primary" id="navWaBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.307C8.423 21.536 10.149 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+          <span>Chat WhatsApp</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. MAIN CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div>
+          <div class="footer-brand-title">
+            <span class="neo-sticker bg-primary-neo" style="display: inline-flex; align-items: center; gap: 8px;">
+              {% if site_setting.logo_image %}
+                <img src="{{ site_setting.logo_image.url }}" alt="{{ site_setting.site_title }}" class="footer-logo-img">
+              {% else %}
+                <span>{{ site_setting.logo_icon }}</span>
+              {% endif %}
+              <span>{{ site_setting.site_title }}</span>
+            </span>
+          </div>
+          <p style="margin-top: 12px; max-width: 480px; font-size: 0.95rem;">
+            {{ site_setting.tagline }}. Solusi hosting anti-ribet, ramah di kantong, dan bebas galau saat presentasi tugas akhir, lomba, maupun skripsi di depan dosen & juri.
+          </p>
+          <div class="footer-social-list">
+            {% if site_setting.instagram_url %}
+            <a href="{{ site_setting.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-btn instagram" title="Instagram Resmi">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-label="Instagram">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            {% endif %}
+            <a href="{{ wa_consult_url }}" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" title="Chat WhatsApp">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-label="WhatsApp">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.307C8.423 21.536 10.149 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+            </a>
+            <a href="mailto:{{ site_setting.email }}" class="social-btn email" title="Kirim Email">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-label="Email">
+                <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l9.518 7.713 9.518-7.713v11.817h-19.036z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kontak & Info -->
+        <div>
+          <h4 class="footer-col-title">Hubungi Kami</h4>
+          <ul class="footer-links">
+            <li style="display: flex; align-items: center; gap: 8px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width: 18px; height: 18px; color: #25D366;">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.307C8.423 21.536 10.149 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+              <span><strong>WhatsApp:</strong> +{{ site_setting.whatsapp_number }}</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 8px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" style="width: 18px; height: 18px; color: #121212;">
+                <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l9.518 7.713 9.518-7.713v11.817h-19.036z"/>
+              </svg>
+              <span><strong>Email:</strong> {{ site_setting.email }}</span>
+            </li>
+            <li><strong>Jam Respon:</strong> 08.00 - 23.00 WIB</li>
+            <li style="margin-top: 12px;">
+              <a href="{{ wa_consult_url }}" target="_blank" class="neo-btn neo-btn-sm neo-btn-green" style="display:inline-flex;">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.307C8.423 21.536 10.149 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                </svg>
+                <span>Chat Admin Sekarang ⚡</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>{{ site_setting.footer_text }}</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. FLOATING WHATSAPP BUTTON (NEO-BRUTALIST) -->
+  <a href="{{ wa_consult_url }}" target="_blank" rel="noopener noreferrer" class="floating-wa-btn" id="floatingWaBtn" title="Tanya Admin via WhatsApp">
+    <svg class="wa-icon-svg" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.307C8.423 21.536 10.149 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+    </svg>
+    <span class="floating-wa-text">Tanya CS / Order</span>
+  </a>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
