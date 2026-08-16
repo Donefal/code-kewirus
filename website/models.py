@@ -50,8 +50,8 @@ class SiteSetting(models.Model):
     # WhatsApp & Kontak Order
     whatsapp_number = models.CharField(
         max_length=30,
-        default="6281234567890",
-        help_text="Nomor WhatsApp aktif untuk menerima pesanan (format internasional tanpa +, misal: 6281234567890)"
+        default="6285921674283",
+        help_text="Nomor WhatsApp aktif untuk menerima pesanan (format internasional tanpa +, misal: 6285921674283)"
     )
     whatsapp_button_text = models.CharField(
         max_length=100,
